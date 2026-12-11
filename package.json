@@ -1,0 +1,12 @@
+{
+  "name": "digitalvix-devtools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Conjunto de ferramentas para desenvolvedores, escritas do zero.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "node -e \"console.log('Abra index.html no navegador.')\""
+  },
+  "license": "UNLICENSED"
+}

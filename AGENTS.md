@@ -10,11 +10,19 @@ Instruções para agentes de IA (Claude Code, Codex, Cursor e similares) que tra
 
 ## Estrutura
 
-_Liste as pastas principais e o papel de cada uma. Exemplo:_
+- `index.html` — interface única do site de ferramentas
+- `css/style.css` — estilos da interface
+- `js/app.js` — lógica da interface: lista as ferramentas e liga entrada, modo e saída
+- `js/tools/` — uma ferramenta por arquivo (JSON, Base64, URL, maiúsculas/minúsculas, hash SHA-256, comparar textos, regex). Cada módulo exporta um objeto com `id`, `name`, `description`, `modes` e `run(input, mode)`
+- `tests/` — testes automatizados com `node:test`
+- Ferramentas são escritas do zero. Não copie código ou conteúdo de sites de terceiros.
 
-- `src/` — código-fonte da aplicação
-- `tests/` — testes automatizados
-- `docs/` — documentação
+## Adicionar uma ferramenta
+
+1. Crie `js/tools/<nome>.js` seguindo o formato dos existentes.
+2. Importe e inclua o objeto no array `tools` de `js/app.js`.
+3. Adicione testes em `tests/` e rode `npm test`.
+4. Se a ferramenta precisar de duas entradas, use a linha `---` como separador (veja `diff` e `regex` em `js/app.js`).
 
 ## Como trabalhar
 
@@ -29,9 +37,10 @@ _Liste as pastas principais e o papel de cada uma. Exemplo:_
 _Preencha com os comandos reais do projeto. Exemplo:_
 
 ```powershell
-# instalar dependências
-# rodar testes
-# rodar a aplicação
+# rodar os testes (Node.js 18+; não há dependências externas)
+npm test
+
+# abrir a interface: dê dois cliques em index.html
 ```
 
 ## Convenções de código
